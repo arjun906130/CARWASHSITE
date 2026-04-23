@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard | Clutch Autowash{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-header {
+        background: var(--dark-bg);
+        color: white;
+        padding: 60px 0;
+        margin-bottom: 50px;
+    }
+    .admin-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: 0.3s;
+        border: none;
+        height: 100%;
+        display: block;
+        text-decoration: none;
+        color: #333;
+    }
+    .admin-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        color: var(--primary-color);
+    }
+    .admin-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+    .admin-card h4 {
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="admin-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="fw-bold mb-0">Admin Dashboard</h1>
+            <span class="badge bg-warning text-dark px-3 py-2">Service Control Center</span>
+        </div>
+    </div>
+</section>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <a href="/sas/" class="admin-card">
+                <i class="fas fa-plus-circle"></i>
+                <h4>Manage Services</h4>
+                <p class="text-muted">Add, edit, or remove car wash services and pricing.</p>
+            </a>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <a href="/alb/" class="admin-card">
+                <i class="fas fa-tasks"></i>
+                <h4>New Bookings</h4>
+                <p class="text-muted">Review and approve pending service appointments.</p>
+            </a>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <a href="/areg/" class="admin-card">
+                <i class="fas fa-users"></i>
+                <h4>User Records</h4>
+                <p class="text-muted">View all registered customers and their vehicle details.</p>
+            </a>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <a href="/sbh/" class="admin-card">
+                <i class="fas fa-history"></i>
+                <h4>Booking History</h4>
+                <p class="text-muted">Complete logs of all past and current bookings.</p>
+            </a>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+            <a href="/hp/" class="admin-card">
+                <i class="fas fa-eye"></i>
+                <h4>Visit Website</h4>
+                <p class="text-muted">Go to the live homepage to see public view.</p>
+            </a>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+            <a href="/lg/" class="admin-card">
+                <i class="fas fa-sign-out-alt"></i>
+                <h4>Logout</h4>
+                <p class="text-muted">Safely exit the administrative control panel.</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Manage Services | Admin Panel{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-section { padding: 50px 0; background: #f4f7f6; min-height: 80vh; }
+    .card-admin { border-radius: 20px; border: none; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+    .form-control { border-radius: 10px; padding: 12px; }
+    .table-img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-section">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Add Service Form -->
+            <div class="col-lg-4" data-aos="fade-right">
+                <div class="card card-admin p-4">
+                    <h4 class="fw-bold mb-4">Add New Service</h4>
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-600">Service Name</label>
+                            <input type="text" name="sname" class="form-control" placeholder="e.g., Ceramic Coating" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-600">Charge (₹)</label>
+                            <input type="number" name="scharge" class="form-control" placeholder="999" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-600">Service Photo</label>
+                            <input type="file" name="photo" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-premium w-100">Add Service</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Service List -->
+            <div class="col-lg-8" data-aos="fade-left">
+                <div class="card card-admin p-4">
+                    <h4 class="fw-bold mb-4">Current Services</h4>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Service Name</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for j in srec %}
+                                <tr>
+                                    <td>
+                                        {% if j.photo %}
+                                            <img src="{{ j.photo.url }}" class="table-img shadow-sm" alt="img">
+                                        {% endif %}
+                                    </td>
+                                    <td><span class="fw-bold">{{ j.sname }}</span></td>
+                                    <td>₹{{ j.scharge }}</td>
+                                    <td>
+                                        <a href="/edit/{{ j.id }}/" class="btn btn-sm btn-info text-white rounded-pill px-3 me-2">Edit</a>
+                                        <a href="/del/{{ j.id }}/" class="btn btn-sm btn-danger rounded-pill px-3" onclick="return confirm('Are you sure?')">Delete</a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4">No services added yet.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

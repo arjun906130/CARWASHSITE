@@ -1,0 +1,35 @@
+*.py[cod]
+__pycache__/
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Django stuff:
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Virtualenv
+venv/
+ENV/
+
+# VS Code
+.vscode/
+
+# Project specific
+*.mp4
+*.png

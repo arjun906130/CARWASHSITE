@@ -1,0 +1,436 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Clutch Autowash | Premium Car Detailing in India{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        min-height: 80vh;
+        padding: 120px 0 150px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        color: white;
+    }
+
+    .video-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .video-background video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6));
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 50;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        line-height: 1.1;
+        text-transform: uppercase;
+        text-shadow: 2px 4px 10px rgba(0,0,0,0.8);
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 45px;
+        max-width: 600px;
+        opacity: 1;
+        text-shadow: 1px 2px 5px rgba(0,0,0,0.8);
+    }
+
+    .stat-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        margin-top: 20px;
+        z-index: 10;
+        position: relative;
+        transition: 0.3s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .stat-card i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 5px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title p {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .section-title h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        height: 100%;
+        transition: 0.3s;
+        border: none;
+    }
+
+    .service-card:hover {
+        box-shadow: 0 15px 40px rgba(13, 71, 161, 0.15);
+    }
+
+    .service-icon-box {
+        width: 80px;
+        height: 80px;
+        background: rgba(13, 71, 161, 0.1);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        transition: 0.3s;
+    }
+
+    .service-card:hover .service-icon-box {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .service-icon-box i {
+        font-size: 2rem;
+        color: var(--primary-color);
+    }
+
+    .service-card:hover .service-icon-box i {
+        color: white;
+    }
+
+    .pricing-card {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 2px solid transparent;
+        transition: 0.3s;
+    }
+
+    .pricing-card.featured {
+        border-color: var(--secondary-color);
+        transform: scale(1.05);
+        z-index: 5;
+    }
+
+    .pricing-card h3 {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+    .price-value {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin: 20px 0;
+    }
+
+    .price-value span {
+        font-size: 1.5rem;
+        vertical-align: top;
+        margin-right: 5px;
+    }
+
+    .pricing-features {
+        list-style: none;
+        padding: 0;
+        margin: 30px 0;
+    }
+
+    .pricing-features li {
+        margin-bottom: 12px;
+        color: var(--text-muted);
+    }
+
+    .pricing-features i {
+        color: #4caf50;
+        margin-right: 10px;
+    }
+
+    .testimonial-card {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        margin: 20px 10px;
+    }
+
+    .quote-icon {
+        font-size: 3rem;
+        color: rgba(13, 71, 161, 0.1);
+        position: absolute;
+        top: 20px;
+        right: 40px;
+    }
+
+    .client-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+    .cta-section {
+        background: var(--primary-color);
+        color: white;
+        padding: 100px 0;
+        border-radius: 50px;
+        margin: 100px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="{% static 'hp/img/IMG_1251.mp4' %}?v=1" type="video/mp4">
+        </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="hero-content">
+                    <p class="badge bg-warning text-dark px-3 py-2">Premium Car Autowash in Bangalore</p>
+                    <h1>Experience the <span class="text-warning">Royal</span> Shine</h1>
+                    <p>Treat your car with the love and attention it deserves. Using 100% organic products and advanced
+                        detailing techniques, we bring back the showroom glow.</p>
+                    <div class="d-flex gap-3">
+                        <a href="/r/" class="btn btn-warning shadow rounded-pill px-5 py-3 fw-bold text-dark">Get
+                            Started</a>
+                        <a href="#services" class="btn btn-outline-warning rounded-pill px-4 py-3">Our Services</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="container mb-5">
+    <div class="row g-4">
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-card">
+                <i class="fas fa-car"></i>
+                <h3>5000+</h3>
+                <p class="text-muted">Cars Cleaned</p>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3>1500+</h3>
+                <p class="text-muted">Happy Clients</p>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>12</h3>
+                <p class="text-muted">Active Points</p>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="stat-card">
+                <i class="fas fa-award"></i>
+                <h3>10+</h3>
+                <p class="text-muted">Awards Won</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="section-title" data-aos="fade-up">
+            <p>Our Expertise</p>
+            <h2>Premium Detailing Services</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-card p-0 overflow-hidden">
+                    <img src="{% static 'hp/img/exterior_premium.png' %}?v=1" class="w-100" style="height: 200px; object-fit: cover;" alt="Exterior">
+                    <div class="p-4">
+                        <h3 class="fw-bold">Exterior Detailing</h3>
+                        <p class="text-muted">Complete clay bar treatment, polishing, and high-quality wax coating to protect your car's paint.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card p-0 overflow-hidden">
+                    <img src="{% static 'hp/img/interior_premium.png' %}?v=1" class="w-100" style="height: 200px; object-fit: cover;" alt="Interior">
+                    <div class="p-4">
+                        <h3 class="fw-bold">Luxury Interior</h3>
+                        <p class="text-muted">Steam cleaning, leather conditioning, and deep vacuuming to make your car feel brand new inside.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-card p-0 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d59085?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-100" style="height: 200px; object-fit: cover;" alt="Ceramic">
+                    <div class="p-4">
+                        <h3 class="fw-bold">Ceramic Coating</h3>
+                        <p class="text-muted">9H hardness ceramic coating for long-lasting protection and an unbelievable mirror finish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a href="/up/" class="btn btn-premium">View All Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-5">
+    <div class="container py-5">
+        <div class="section-title" data-aos="fade-up">
+            <p>Pricing Plans</p>
+            <h2>Choose Your Service</h2>
+        </div>
+        <div class="row g-4 align-items-center">
+            <div class="col-md-4" data-aos="fade-right">
+                <div class="pricing-card">
+                    <h3>Silver Wash</h3>
+                    <div class="price-value"><span>₹</span>999</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Exterior Foam Wash</li>
+                        <li><i class="fas fa-check"></i> Interior Vacuuming</li>
+                        <li><i class="fas fa-check"></i> Tire Dressing</li>
+                        <li><i class="fas fa-times text-danger"></i> Engine Cleaning</li>
+                        <li><i class="fas fa-times text-danger"></i> Wax Polish</li>
+                    </ul>
+                    <a href="/r/" class="btn btn-outline-primary w-100 rounded-pill">Book Now</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="pricing-card featured">
+                    <div class="badge bg-warning text-dark mb-3">MOST POPULAR</div>
+                    <h3>Gold Detail</h3>
+                    <div class="price-value"><span>₹</span>2,499</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Silver Wash Features</li>
+                        <li><i class="fas fa-check"></i> Deep Interior Detailing</li>
+                        <li><i class="fas fa-check"></i> Engine Bay Cleaning</li>
+                        <li><i class="fas fa-check"></i> Hand Wax Polish</li>
+                        <li><i class="fas fa-times text-danger"></i> Ceramic Shine</li>
+                    </ul>
+                    <a href="/r/" class="btn btn-premium w-100 rounded-pill">Book Now</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-left">
+                <div class="pricing-card">
+                    <h3>Platinum Spa</h3>
+                    <div class="price-value"><span>₹</span>4,999</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Gold Detail Features</li>
+                        <li><i class="fas fa-check"></i> Clay Bar Treatment</li>
+                        <li><i class="fas fa-check"></i> 1-Step Polishing</li>
+                        <li><i class="fas fa-check"></i> Glass Water Repellent</li>
+                        <li><i class="fas fa-check"></i> AC Disinfection</li>
+                    </ul>
+                    <a href="/r/" class="btn btn-outline-primary w-100 rounded-pill">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5 bg-light overflow-hidden">
+    <div class="container py-5">
+        <div class="section-title" data-aos="fade-up">
+            <p>Our Clients</p>
+            <h2>Vocal for Local Shine</h2>
+        </div>
+        <div class="row">
+            {% for j in rec %}
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="{{ forloop.counter }}00">
+                <div class="testimonial-card position-relative">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="client-info">
+                            <h5 class="mb-0">{{j.cname}}</h5>
+                            <small class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </small>
+                        </div>
+                    </div>
+                    <p class="text-muted italic">"{{j.remark}}"</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No reviews yet. Be the first one!</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container" data-aos="zoom-in">
+    <div class="cta-section text-center px-4">
+        <h2 class="mb-4">Is Your Car Ready for a Royal Treatment?</h2>
+        <p class="mb-5 opacity-75">Join thousands of happy owners across Bangalore and give your vehicle the luster it
+            deserves.</p>
+        <a href="/r/" class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold">Book Your Appointment Now</a>
+    </div>
+</section>
+{% endblock %}

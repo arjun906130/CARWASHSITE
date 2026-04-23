@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Booking History | Admin Panel{% endblock %}
+
+{% block extra_css %}
+<style>
+    .st-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .st-NewBooking { background: #e3f2fd; color: #0d47a1; }
+    .st-Accept { background: #e8f5e9; color: #1b5e20; }
+    .st-Rejected { background: #ffebee; color: #b71c1c; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="py-5 bg-light min-vh-100">
+    <div class="container py-5">
+        <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 25px;" data-aos="fade-up">
+            <div class="card-header bg-white p-4 border-0 d-flex justify-content-between align-items-center">
+                <h3 class="fw-bold mb-0">Complete Booking History</h3>
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-4" onclick="window.print()"><i class="fas fa-print me-2"></i>Print Report</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Booking #</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Vehicle</th>
+                            <th>Visit Date</th>
+                            <th>Total</th>
+                            <th class="pe-4 text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for j in brec %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-primary">#BK-{{ j.bno }}</td>
+                            <td>{{ j.cname }}</td>
+                            <td><span class="fw-600">{{ j.sname }}</span></td>
+                            <td><small>{{ j.vname }}<br><span class="text-muted">{{ j.vno }}</span></small></td>
+                            <td>{{ j.srdate }}</td>
+                            <td class="fw-bold">₹{{ j.scharge }}</td>
+                            <td class="pe-4 text-center">
+                                {% if j.status == 'New Booking' %}
+                                    <span class="st-badge st-NewBooking">New</span>
+                                {% elif j.status == 'Accept' %}
+                                    <span class="st-badge st-Accept">Accepted</span>
+                                {% elif j.status == 'Rejected' %}
+                                    <span class="st-badge st-Rejected">Rejected</span>
+                                {% else %}
+                                    <span class="st-badge bg-light">{{ j.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

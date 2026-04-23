@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Booking Status | Clutch Autowash{% endblock %}
+
+{% block extra_css %}
+<style>
+    .status-header {
+        background: linear-gradient(var(--primary-color), #0a316d);
+        padding: 80px 0;
+        color: white;
+        text-align: center;
+    }
+    .status-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: none;
+        margin-top: -50px;
+        padding: 40px;
+    }
+    .status-badge {
+        padding: 5px 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+    .st-New-Booking { background: #e3f2fd; color: #0d47a1; }
+    .st-Accept { background: #e8f5e9; color: #1b5e20; }
+    .st-Rejected { background: #ffebee; color: #b71c1c; }
+    
+    .table thead th {
+        background: #f8f9fa;
+        border: none;
+        padding: 15px;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="status-header">
+    <div class="container">
+        <h1 class="fw-bold" data-aos="fade-down">Booking History</h1>
+        <p class="opacity-75" data-aos="fade-up">Track your premium car spa appointments.</p>
+    </div>
+</section>
+
+<div class="container mb-5">
+    <div class="status-card shadow" data-aos="zoom-in">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Service</th>
+                        <th>Booked Date</th>
+                        <th>Visit Date</th>
+                        <th>Charge</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for j in srec %}
+                    <tr>
+                        <td><span class="fw-bold text-muted">#BK-{{ j.bno }}</span></td>
+                        <td><span class="fw-600 text-dark">{{ j.sname }}</span></td>
+                        <td>{{ j.bdate }}</td>
+                        <td>{{ j.srdate }}</td>
+                        <td><span class="fw-bold">₹{{ j.scharge }}</span></td>
+                        <td>
+                            {% if j.status == 'New Booking' %}
+                                <span class="status-badge st-New-Booking">New Booking</span>
+                            {% elif j.status == 'Accept' %}
+                                <span class="status-badge st-Accept">Accepted</span>
+                            {% elif j.status == 'Rejected' %}
+                                <span class="status-badge st-Rejected">Rejected</span>
+                            {% else %}
+                                <span class="status-badge bg-light">{{ j.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">No bookings found in your history.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

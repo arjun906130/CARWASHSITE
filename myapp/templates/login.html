@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login | Clutch Autowash{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 40px 0;
+    }
+    .login-card {
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        overflow: hidden;
+        width: 100%;
+        max-width: 1000px;
+        display: flex;
+    }
+    .login-img {
+        flex: 1;
+        background: url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+        background-size: cover;
+        background-position: center;
+        display: none;
+    }
+    @media (min-width: 768px) {
+        .login-img { display: block; }
+    }
+    .login-form-side {
+        flex: 1;
+        padding: 60px;
+    }
+    .form-control {
+        border-radius: 15px;
+        padding: 12px 20px;
+        border: 1px solid #eee;
+        margin-bottom: 20px;
+    }
+    .form-control:focus {
+        box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+        border-color: var(--primary-color);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="container d-flex justify-content-center">
+        <div class="login-card" data-aos="zoom-in">
+            <div class="login-img"></div>
+            <div class="login-form-side">
+                <h2 class="fw-bold mb-4">Welcome Back</h2>
+                <p class="text-muted mb-5">Login to manage your car services and bookings.</p>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-600">Username</label>
+                        <input type="text" name="uname" class="form-control" placeholder="Enter your username" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-600">Password</label>
+                        <input type="password" name="pword" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-premium w-100 py-3 mb-4">Sign In</button>
+                    
+                    <p class="text-center text-muted">Don't have an account? <a href="/r/" class="text-primary fw-bold">Register Now</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
